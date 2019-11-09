@@ -1,21 +1,17 @@
-Fabricjs & Connecteurs
-ExperQuiz edited this page yesterday · 2 revisions
-Intégrer une interface à base de Fabricjs dans ExperQuiz:
-
-En premier lieu pour définir des questionnaires avec cheminement dynamique
-Ensuite aussi pour ajouter des types de questions par exemple poser des étiquettes dans des zones appropriées
-Fabricjs
+# Fabricjs & Connecteurs
+## Fabricjs
 Fabricjs permet (entre autres) de:
 
-Placer des objets dans un canvas, et disposer d'une UI pour les déplacer, rotationer, dimensionner
-Constuire des objets dérivés (subclasses) avec des propriétés spécifiques
-Définir des groupes d'objets, ainsi que des objets dérivés de groupes. C'est ce que l'on a fait pour représenter des questions
-Définir des lignes et des paths SVG sur le canvas
-Réagir à différents événements UI
-Le besoin
+* Placer des objets dans un canvas, et disposer d'une UI pour les déplacer, rotationer, dimensionner
+* Constuire des objets dérivés (subclasses) avec des propriétés spécifiques
+* Définir des groupes d'objets, ainsi que des objets dérivés de groupes. C'est ce que l'on a fait pour représenter des questions
+* Définir des lignes et des paths SVG sur le canvas
+* Réagir à différents événements UI
+
+## Le besoin
 Nous pouvons distinguer 2 couches dans notre besoin, au dessus de Fabricjs:
 
-Une couche gérant objets et connecteurs, relativement générique
+### Une couche gérant objets et connecteurs, relativement générique
 Une couche propre à ExperQuiz gérant précisément des questions.
 La couche fabric-connect.js
 On a des objets qu'on appellera "nodes", dérivés de fabric.Group, qui comportent un rectangle avec des points d'ancrage, des pods, sur les côtés On distinge des pods entrants et des pods sortants En drag-and-drop, on peut définir un connecteur partant d'un pod sortant, arrivant à un pod entrant. Une fois le connecteur défini, il est pérenne et reste accroché à ses deux nodes. Pour le supprimer, il suffit de faire un drag-and-drop partant du pod de départ, et arrivant nulle part.
